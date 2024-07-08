@@ -1,4 +1,4 @@
-### Plugin Activation
+**Plugin Activation**
 
 Ensure the seamless installation and activation of the Block Catalog plugin.
 
