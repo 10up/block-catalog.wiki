@@ -138,39 +138,65 @@ Make sure you can perform iterations through all posts to catalog them one at a 
 ### **WP CLI commands**
 
 Ensure you can run the following command and you will see the results as described below.
+- `wp block-catalog find <blocks>... [--index] [--fields] [--format] [--post_type] [--posts_per_page] [--post_status] [--count=<count>] [--operator=<operator>]`
+  Finds the list of posts having the specified block(s)
 
-* <blocks>... The block names to search for, eg:- core/embed
+  - \<blocks\>...
+    The block names to search for, eg:- core/embed
 
-* [--index] Whether to re-index before searching.
+  - [--index]
+    Whether to re-index before searching.
 
-* [--fields=<fields>] List of post fields to display.
+  - [--fields=\<fields\>]
+    List of post fields to display.
 
-* [--format=<format>] Output format, default table.
+  - [--format=\<format\>]
+    Output format, default table.
 
-* [--post_type=<post_type>] Limit search to specified post types.
+  - [--post_type=\<post_type\>]
+    Limit search to specified post types.
 
-* [--posts_per_page=<posts_per_page>] Number of posts to find per page, default 20
+  - [--posts_per_page=\<posts_per_page\>]
+    Number of posts to find per page, default 20
 
-* [--post_status=<post_status>] Post status of posts to search, default 'publish'
+  - [--post_status=\<post_status\>]
+    Post status of posts to search, default 'publish'
 
-* [--count=<count>] Prints total found posts, default true. When combined with --network prints an aggregate across the multisite.
+  - [--count=\<count\>]
+    Prints total found posts, default true. When combined with `--network` prints an aggregate across the multisite.
 
-* [--operator=<operator>] The query operator to be used in the search clause. Default IN.
+  - [--operator=\<operator\>]
+    The query operator to be used in the search clause. Default IN.
 
-* [--network=<network>] Searches across the entire network if on multisite. Accepts a comma delimited list of child site ids.
+  - [--network=\<network\>]
+    Searches across the entire network if on multisite. Accepts a comma delimited list of child site ids.
 
-* wp block-catalog delete-index Resets the Block Catalog by removing all catalog terms.
+- `wp block-catalog delete-index`
+  Resets the Block Catalog by removing all catalog terms.
 
-* wp block-catalog post-blocks <post-id> [--index] Prints the list of blocks in the specified post.
+  - [--network=\<network\>]
+    Deletes the indexes across the entire network. Accepts a comma delimited list of child site ids.
 
-* [--output=<output>] Path to the CSV file. Defaults to /tmp/block-catalog.csv.
+- `wp block-catalog post-blocks <post-id> [--index]`
+  Prints the list of blocks in the specified post.
 
-* [--post_type=<types>] Comma-delimited list of post types. Optional.
+  - \<post-id\>
+    The post id to lookup blocks for.
 
-* [--posts_per_block=<number>] Number of posts per block, default to -1 (all). Optional.
+- `wp block-catalog export [--output=<output>] [--post_type=<types>] [--posts_per_block=<number>] [--ignore_parent=<ignore_parent>]`
+  Exports the posts associated with the 'block_catalog' taxonomy to a CSV file.
 
-* [--ignore_parent=<ignore_parent>] Ignore top level blocks. Optional. Default true.
+  - `[--output=<output>]`
+    Path to the CSV file. Defaults to `/tmp/block-catalog.csv`.
 
+  - `[--post_type=<types>]`
+    Comma-delimited list of post types. Optional.
+
+  - `[--posts_per_block=<number>]`
+    Number of posts per block, default to -1 (all). Optional.
+
+  - `[--ignore_parent=<ignore_parent>]`
+    Ignore top level blocks. Optional. Default true.
 ### **Test Steps**
 
 * Go to plugin directory and open console
